@@ -399,3 +399,14 @@ body {
   padding: 20px 24px; margin-bottom: 24px;
 }
 .uj-detail h3 { font-size: 15px; color: #555; margin-bottom: 12px; font-weight: 600; }
+
+.uj-portals { display: flex; flex-direction: column; gap: 24px; margin-bottom: 24px; }
+.uj-portal-section { background: white; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); overflow: hidden; }
+.uj-portal-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white; padding: 14px 24px; font-size: 16px; font-weight: 700;
+}
+.uj-portal-section .uj-cards {
+  padding: 20px 24px; margin-bottom: 0;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}

@@ -27,7 +27,7 @@ export default function UserJourneyPage({ onLogout, onNavigate }) {
       const res = await fetch(`${API}?startDate=${s}&endDate=${e}`);
       if (!res.ok) throw new Error(`API Error: ${res.status} ${res.statusText}`);
       const json = await res.json();
-      setData(json);
+      setData(Array.isArray(json) ? json : (json ? [json] : []));
     } catch (err) {
       setError(err.message);
     } finally {
@@ -79,22 +79,26 @@ export default function UserJourneyPage({ onLogout, onNavigate }) {
 
       {error && <div className="error-banner">{error}</div>}
 
-      {data && !loading && (
-        <div className="uj-cards">
-          {METRICS.map(m => (
-            <div key={m.key} className="uj-card" style={{ '--uj-color': m.color }}>
-              <div className="uj-card-icon">{m.icon}</div>
-              <div className="uj-card-value">{(data[m.key] ?? 0).toLocaleString()}</div>
-              <div className="uj-card-label">{m.label}</div>
-            </div>
-          ))}
-        </div>
+      {data && !loading && data.length === 0 && (
+        <div className="empty-state">No data available for the selected date range.</div>
       )}
 
-      {data && !loading && (
-        <div className="uj-detail">
-          <h3>Raw Response</h3>
-          <pre className="debug-output">{JSON.stringify(data, null, 2)}</pre>
+      {data && !loading && data.length > 0 && (
+        <div className="uj-portals">
+          {data.map(portal => (
+            <div key={portal.portalId} className="uj-portal-section">
+              <div className="uj-portal-header">Portal ID: {portal.portalId}</div>
+              <div className="uj-cards">
+                {METRICS.map(m => (
+                  <div key={m.key} className="uj-card" style={{ '--uj-color': m.color }}>
+                    <div className="uj-card-icon">{m.icon}</div>
+                    <div className="uj-card-value">{(portal[m.key] ?? 0).toLocaleString()}</div>
+                    <div className="uj-card-label">{m.label}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       )}
     </div>
