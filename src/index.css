@@ -370,3 +370,32 @@ body {
   .data-table th, .data-table td { padding: 8px 6px; }
   .services-toolbar { flex-direction: column; align-items: stretch; }
 }
+
+/* User Journey Page */
+.uj-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.uj-card {
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  border-top: 4px solid var(--uj-color);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.uj-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.13); }
+.uj-card-icon { font-size: 32px; }
+.uj-card-value { font-size: 36px; font-weight: 800; color: var(--uj-color); line-height: 1; }
+.uj-card-label { font-size: 13px; font-weight: 600; color: #666; text-align: center; }
+.uj-detail {
+  background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 20px 24px; margin-bottom: 24px;
+}
+.uj-detail h3 { font-size: 15px; color: #555; margin-bottom: 12px; font-weight: 600; }

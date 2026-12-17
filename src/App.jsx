@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Login from './Login';
 import Dashboard from './Dashboard';
+import UserJourneyPage from './UserJourneyPage';
 import { prefetchReportsToday, clearReportsCache } from './utils';
 
 export default function App() {
@@ -9,6 +10,7 @@ export default function App() {
     if (ok) prefetchReportsToday();
     return ok;
   });
+  const [page, setPage] = useState('reports');
 
   function handleLogin() {
     prefetchReportsToday();
@@ -26,5 +28,9 @@ export default function App() {
     return <Login onLogin={handleLogin} />;
   }
 
-  return <Dashboard onLogout={handleLogout} />;
+  if (page === 'userjourney') {
+    return <UserJourneyPage onLogout={handleLogout} onNavigate={setPage} />;
+  }
+
+  return <Dashboard onLogout={handleLogout} onNavigate={setPage} />;
 }

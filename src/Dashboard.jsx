@@ -67,7 +67,7 @@ function hydrateFromCache() {
   };
 }
 
-export default function Dashboard({ onLogout }) {
+export default function Dashboard({ onLogout, onNavigate }) {
   const initial = useMemo(() => hydrateFromCache(), []);
 
   const [serverToday, setServerToday] = useState(initial.serverToday);
@@ -313,6 +313,10 @@ export default function Dashboard({ onLogout }) {
       <header className="dashboard-header">
         <div className="header-left">
           <h1>📊 INTR1 Dashboard</h1>
+          <nav className="app-nav">
+            <button className="nav-btn active">Reports</button>
+            <button className="nav-btn" onClick={() => onNavigate('userjourney')}>User Journey</button>
+          </nav>
         </div>
         <button className="logout-button" onClick={onLogout}>Logout</button>
       </header>
