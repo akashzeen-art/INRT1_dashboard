@@ -85,7 +85,7 @@ export default function UserJourneyPage({ onLogout, onNavigate }) {
 
       {data && !loading && data.length > 0 && (
         <div className="uj-portals">
-          {data.map(portal => (
+          {data.filter(p => p.portalId === 1054).map(portal => (
             <div key={portal.portalId} className="uj-portal-section">
               <div className="uj-portal-header">Portal ID: {portal.portalId}</div>
               <div className="uj-cards">
